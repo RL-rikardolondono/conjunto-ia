@@ -12,9 +12,9 @@
 <style>
 :root{
   color-scheme:light;
-  --azul:#0B4F8A;--azul2:#1867B0;--verde:#14A38B;--verdeOsc:#0E8571;--wa:#1F8A4C;
+  --azul:#0B508B;--azul2:#1866B0;--verde:#1866B0;--verdeOsc:#13599C;--wa:#1F8A4C;
   --fondo:#F4F8FB;--sup:#FFFFFF;--texto:#1C2B39;--suave:#5D6B78;--borde:#DCE5EE;
-  --azulSuave:#E8F1FA;--verdeSuave:#E3F6F2;--ambarSuave:#FDF3DC;--ambar:#8A5A00;--rojoSuave:#FBE5E2;--rojo:#A3322A;
+  --azulSuave:#E8F1FA;--verdeSuave:#E8F1FA;--ambarSuave:#FDF3DC;--ambar:#8A5A00;--rojoSuave:#FBE5E2;--rojo:#A3322A;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
@@ -30,7 +30,7 @@ a{color:var(--azul2)}
 .suave{color:var(--suave)}
 .peq{font-size:14px}
 button{font-family:inherit}
-:focus-visible{outline:3px solid rgba(20,163,139,.5);outline-offset:2px}
+:focus-visible{outline:3px solid rgba(24,102,176,.5);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 /* Barra superior */
@@ -86,7 +86,7 @@ main{padding:22px 22px 140px;max-width:1120px;width:100%}
 .campo .ayuda{font-size:13px;color:var(--suave);margin-top:4px}
 input[type=text],input[type=email],input[type=password],input[type=number],input[type=date],input[type=tel],input:not([type]),select,textarea{width:100%;background:#fff;color:var(--texto);border:1.5px solid var(--borde);border-radius:10px;padding:11px 12px;font:16px 'Public Sans',Arial,sans-serif;color-scheme:light;min-height:46px}
 textarea{min-height:96px;resize:vertical}
-input:focus,select:focus,textarea:focus{outline:3px solid rgba(20,163,139,.3);border-color:var(--verde)}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(24,102,176,.3);border-color:var(--verde)}
 input[type=checkbox],input[type=radio]{appearance:none;-webkit-appearance:none;width:24px;height:24px;background:#fff;border:2px solid #9FB3C6;border-radius:7px;display:inline-grid;place-items:center;cursor:pointer;margin:0;flex:none;vertical-align:middle}
 input[type=radio]{border-radius:50%}
 input[type=checkbox]:checked,input[type=radio]:checked{background:var(--verde);border-color:var(--verde)}
@@ -134,7 +134,7 @@ td{padding:10px 12px;border-top:1px solid var(--borde);font-size:15px;vertical-a
 .saludo p{margin:0;opacity:.92}
 
 /* Pase de visita (elemento distintivo) */
-.pase{--hueco:var(--fondo);position:relative;background:linear-gradient(140deg,#0B4F8A 0%,#1867B0 70%,#14A38B 140%);color:#fff;border-radius:20px;padding:22px 24px;max-width:380px;box-shadow:0 14px 30px rgba(11,79,138,.22)}
+.pase{--hueco:var(--fondo);position:relative;background:linear-gradient(140deg,#0B508B 0%,#1866B0 70%,#1866B0 140%);color:#fff;border-radius:20px;padding:22px 24px;max-width:380px;box-shadow:0 14px 30px rgba(11,79,138,.22)}
 .pase::before,.pase::after{content:"";position:absolute;top:58%;width:28px;height:28px;border-radius:50%;background:var(--hueco)}
 .pase::before{left:-14px}.pase::after{right:-14px}
 .pase .t{font-size:13.5px;opacity:.85;font-weight:600}
