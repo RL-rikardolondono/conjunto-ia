@@ -186,7 +186,7 @@ function crearApp({ pool, fetchFn = (...a) => fetch(...a), env = process.env, ah
     if (!env.BREVO_API_KEY) { console.log('[correo sin Brevo]', para, asunto); return false; }
     const r = await fetchFn('https://api.brevo.com/v3/smtp/email', { method: 'POST', headers: { 'api-key': env.BREVO_API_KEY, 'content-type': 'application/json', accept: 'application/json' },
       body: JSON.stringify({ sender: { name: 'Conjunto-IA', email: env.CORREO_REMITENTE || 'conjunto-ia@skynetgenesis.com' }, to: [{ email: para }], subject: asunto,
-        htmlContent: html + '<hr><p style="font-size:12px;color:#5D6B78">Conjunto-IA, una aplicación de SkyNet Genesis · contacto@skynetgenesis.com · WhatsApp 304 437 5758</p>' }) });
+        htmlContent: html + '<hr><p style="font-size:12px;color:#5D6B78">Conjunto-IA, una aplicación de SkyNet Genesis · soporte@skynetgenesis.com · WhatsApp 304 437 5758</p>' }) });
     return r.ok;
   });
 
