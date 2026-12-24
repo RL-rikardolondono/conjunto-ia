@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="/lib/jspdf.umd.min.js"></script>
 <style>
 :root{
   color-scheme:light;
@@ -251,6 +251,9 @@ input[type=file]{font:15px 'Public Sans',Arial,sans-serif;max-width:100%}
 <div id="toasts" aria-live="polite"></div>
 <div id="offline">Sin conexión a internet: puede seguir registrando; todo se guarda en este equipo.</div>
 <script>
+/* CSP estricta (ECC 24 dic 2026): sin código dentro de las etiquetas; las imágenes que fallan se quitan aquí */
+addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.hasAttribute('data-oculta-si-falla'))t.remove()},true);
+
 'use strict';
 /* =========================================================
    Conjunto-IA v1 — SkyNet Genesis
@@ -587,7 +590,7 @@ function renderLanding(){
       <div class="ctas"><button class="btn btn-p" data-act="land" data-l="registro">Crear mi conjunto gratis (15 días)</button><button class="btn btn-s" data-act="irDemo">Probar la demostración</button><button class="btn btn-s" data-act="land" data-l="inscripcion">Soy residente: inscribirme</button></div>
       <p class="suave peq" style="margin-top:12px">Sin tarjeta. Al terminar la prueba, solo paga la mensualidad según el número de unidades.</p>
     </div>
-    <div class="hero-foto"><img src="https://images.pexels.com/photos/17166789/pexels-photo-17166789.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="Edificio residencial con balcones y plantas, donde viven las familias del conjunto" onerror="this.remove()"><div class="hero-pase">${paseHTML(ej,true)}</div></div>
+    <div class="hero-foto"><img src="https://images.pexels.com/photos/17166789/pexels-photo-17166789.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="Edificio residencial con balcones y plantas, donde viven las familias del conjunto" data-oculta-si-falla><div class="hero-pase">${paseHTML(ej,true)}</div></div>
   </section>
   <section class="bloque" id="demo">
     <h2>Pruebe la demostración</h2>
@@ -597,10 +600,10 @@ function renderLanding(){
   <section class="bloque">
     <h2>Lo que cambia en su conjunto</h2>
     <div class="dolor">
-      <div><img class="dfoto" src="https://images.pexels.com/photos/35173036/pexels-photo-35173036.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Dos vigilantes conversando frente a la entrada de un edificio" loading="lazy" onerror="this.remove()"><div class="antes">Antes</div>El portero llama a cada apartamento por citófono y anota a mano en un cuaderno.<div class="ahora">Con Conjunto-IA</div>El residente autoriza la visita desde su celular y portería solo digita el código del pase.</div>
-      <div><img class="dfoto" src="https://images.pexels.com/photos/7363204/pexels-photo-7363204.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Mensajero entregando un paquete en la entrada de una vivienda" loading="lazy" onerror="this.remove()"><div class="antes">Antes</div>Los paquetes se pierden en la portería y nadie sabe quién los recibió.<div class="ahora">Con Conjunto-IA</div>El residente recibe un aviso al instante y la entrega queda con nombre y firma.</div>
-      <div><img class="dfoto" src="https://images.pexels.com/photos/15675799/pexels-photo-15675799.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Administradora trabajando en su escritorio con el computador" loading="lazy" onerror="this.remove()"><div class="antes">Antes</div>La cartera vive en un Excel que solo entiende la administradora.<div class="ahora">Con Conjunto-IA</div>Cada residente ve su estado de cuenta, reporta su pago y descarga su paz y salvo.</div>
-      <div><img class="dfoto" src="https://images.pexels.com/photos/6276201/pexels-photo-6276201.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Residentes recibiendo a un vecino en la puerta de su casa" loading="lazy" onerror="this.remove()"><div class="antes">Antes</div>Las quejas se pierden en el grupo de WhatsApp.<div class="ahora">Con Conjunto-IA</div>Cada PQRS tiene número de radicado, estado y respuesta que el consejo puede revisar.</div>
+      <div><img class="dfoto" src="https://images.pexels.com/photos/35173036/pexels-photo-35173036.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Dos vigilantes conversando frente a la entrada de un edificio" loading="lazy" data-oculta-si-falla><div class="antes">Antes</div>El portero llama a cada apartamento por citófono y anota a mano en un cuaderno.<div class="ahora">Con Conjunto-IA</div>El residente autoriza la visita desde su celular y portería solo digita el código del pase.</div>
+      <div><img class="dfoto" src="https://images.pexels.com/photos/7363204/pexels-photo-7363204.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Mensajero entregando un paquete en la entrada de una vivienda" loading="lazy" data-oculta-si-falla><div class="antes">Antes</div>Los paquetes se pierden en la portería y nadie sabe quién los recibió.<div class="ahora">Con Conjunto-IA</div>El residente recibe un aviso al instante y la entrega queda con nombre y firma.</div>
+      <div><img class="dfoto" src="https://images.pexels.com/photos/15675799/pexels-photo-15675799.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Administradora trabajando en su escritorio con el computador" loading="lazy" data-oculta-si-falla><div class="antes">Antes</div>La cartera vive en un Excel que solo entiende la administradora.<div class="ahora">Con Conjunto-IA</div>Cada residente ve su estado de cuenta, reporta su pago y descarga su paz y salvo.</div>
+      <div><img class="dfoto" src="https://images.pexels.com/photos/6276201/pexels-photo-6276201.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Residentes recibiendo a un vecino en la puerta de su casa" loading="lazy" data-oculta-si-falla><div class="antes">Antes</div>Las quejas se pierden en el grupo de WhatsApp.<div class="ahora">Con Conjunto-IA</div>Cada PQRS tiene número de radicado, estado y respuesta que el consejo puede revisar.</div>
     </div>
   </section>
   <section class="bloque" id="planes">
@@ -1268,7 +1271,7 @@ ACT.irAPagar=()=>modal('Pago en línea','<p>Aquí se abre la pasarela de pago se
    VERSIÓN 2: AYUDAS
    ========================================================= */
 let ESC_STOP=null,ASM=null,CONC=null,RONDA=null,INS_CJ=null,INS_COD='';
-const URL_XLSX='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',URL_ZIP='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js',URL_QR='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
+const URL_XLSX='/lib/xlsx.full.min.js',URL_ZIP='/lib/jszip.min.js',URL_QR='/lib/qrcode.min.js';
 async function cargarJS(url,glob){if(window[glob])return window[glob];await new Promise((ok,no)=>{const s=document.createElement('script');s.src=url;s.onload=ok;s.onerror=()=>no(new Error('carga'));document.head.appendChild(s)});if(!window[glob])throw new Error('carga');return window[glob]}
 async function libroExcel(hojas){const X=await cargarJS(URL_XLSX,'XLSX');const wb=X.utils.book_new();hojas.forEach(([n,f])=>{const ws=X.utils.aoa_to_sheet(f);ws['!cols']=(f[0]||[]).map((_,i)=>({wch:Math.min(45,Math.max(10,...f.map(r=>String(r[i]==null?'':r[i]).length+2)))}));X.utils.book_append_sheet(wb,ws,n.slice(0,31))});X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet([['Generado con Conjunto-IA, software de SkyNet Genesis. soporte@skynetgenesis.com | WhatsApp 304 437 5758'],['Fecha: '+new Date().toLocaleString('es-CO')]]),'SkyNet Genesis');return X.write(wb,{bookType:'xlsx',type:'array'})}
 async function excel(nombre,hojas){let buf;try{buf=await libroExcel(hojas)}catch(e){return toast('No se pudo cargar el generador de Excel. Revise su conexión.')}descargar(nombre,new Blob([buf]))}
