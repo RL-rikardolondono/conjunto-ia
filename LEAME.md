@@ -20,3 +20,17 @@ El servidor v3 del 8 nov se perdió (nunca se guardó en D:). Esta versión se r
 6. bold-app-conjunto-ia.php tipo "url" (sin secreto) → https://conjunto-ia.skynetgenesis.com/api/bold/aplicar.
 7. Superadministrador: «Acceso SkyNet Genesis» › «Primera vez u olvidó su contraseña» (el enlace llega al Gmail del dueño).
 8. Pago de prueba de $1.000 desde el panel del Superadministrador.
+
+## v3.6 — Revisión ECC (24 dic 2026)
+Seguridad y fallas silenciosas (security-reviewer, silent-failure-hunter, database-reviewer). Corregido:
+- Un admin ya no puede entrar a otro conjunto cambiando su correo; para saltar entre conjuntos hace falta la misma contraseña.
+- Ids y textos sin código escondido (comillas), avisos de residentes solo a la administración, nadie se marca «super» ni «demo».
+- Pago de Bold aplicado una sola vez aunque lleguen avisos simultáneos (candado + reserva en la tabla pagos).
+- Datos del conjunto, votos y aprobaciones ya no se pisan (candados por registro); al aprobar no se cambia valor ni unidad.
+- Clave nueva vale en todos los conjuntos de la persona y cierra sus otras sesiones; enlaces de un solo uso atómicos.
+- Avisos por correo: solo se marcan si salieron, por rangos de días, sin duplicados; cron que no oculta fallas.
+- Tiempos límite con Brevo y la central de pagos; certificado de Neon verificado; el servidor no se cae si Neon corta una conexión.
+- Límites por conexión en ingreso, cuerpos de 1 MB fuera de /api/sync, cabeceras HSTS y anti-marco, índices.
+- Página: cambios rechazados vuelven a como están en el servidor, errores visibles, CSV sin fórmulas, sesión no se cierra por caídas pasajeras.
+Despliegue (Azure skynet-apps, servicio skynet-conjunto, puerto 3124): git pull en /opt/skynet/conjunto y reiniciar el servicio.
+Si Neon no acepta el certificado, poner PG_SSL_SIN_VERIFICAR=1 en /opt/skynet/env (solo como salida de emergencia).

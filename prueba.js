@@ -140,5 +140,45 @@ let n = 0; const ok = (c, m) => { assert.ok(c, m); n++; };
   r = await api('/api/registro', { nombre: 'conjunto prueba', nit: '901.999.888', ciudad: 'SANTA MARTA', direccion: 'x', numUnidades: 5, admin: 'C', correo: 'c2@x.co', clave: 'claveSegura1', acepto: true }); ok(r.st === 409, 'mismo conjunto con otro NIT no repite prueba');
   r = await api('/api/cron'); ok(r.st === 200 && r.j.ok, 'despertador diario');
   r = await api('/api/cron'); ok(r.j.omitido === true, 'despertador no se repite seguido');
+
+  // ---- Revisión ECC (24 dic 2026) ----
+  r = await api('/api/registro', { nombre: 'Torres de Eva', nit: '800555444-1', ciudad: 'Bogotá', direccion: 'Cl 2', numUnidades: 30, admin: 'Eva', celular: '3109998877', correo: 'eva@x.co', clave: 'claveSegura9', acepto: true });
+  const E = r.j.token, CJE = r.j.estado.conjunto.id; ok(r.st === 200, 'ECC: segundo conjunto');
+  r = await api('/api/estado', null, A); const yoA = r.j.usuarios.find(u => u.id === uidA);
+  r = await api('/api/sync', { desde: 0, cambios: [{ t: 'usuarios', id: uidA, d: { ...yoA, correo: 'eva@x.co' } }], borrados: [] }, A); ok(r.j.rechazados.length === 1, 'ECC: el admin no cambia su propio correo por el de otro conjunto');
+  const uc = r.j.usuarios.find(u => u.id === 'uc');
+  r = await api('/api/sync', { desde: 0, cambios: [{ t: 'usuarios', id: 'uc', d: { ...uc, correo: 'eva@x.co' } }], borrados: [] }, A); ok(r.j.rechazados.length === 1, 'ECC: no se pone a un usuario el correo de otro conjunto');
+  r = await api('/api/sync', { desde: 0, cambios: [{ t: 'usuarios', id: uidA, d: { ...yoA, super: true, demo: true } }], borrados: [] }, A);
+  r = await api('/api/estado', null, A); const yoA2 = r.j.usuarios.find(u => u.id === uidA); ok(!yoA2.super && !yoA2.demo, 'ECC: nadie se marca super ni demo');
+  r = await api('/api/sync', { desde: 0, cambios: [{ t: 'visitas', id: 'x"><img src=x onerror=alert(1)>', d: { cj: CJ, unidad: 'un1', nombre: 'x' } }], borrados: [] }, R2); ok(r.j.rechazados.length === 1 && r.j.rechazados[0].id === '?', 'ECC: id con código rechazado');
+  r = await api('/api/sync', { desde: 0, cambios: [{ t: 'avisos', id: 'av1', d: { id: 'av1', cj: CJ, dest: { uid: uidA }, texto: 'hola', ir: 'x" onmouseover="alert(1)' } }], borrados: [] }, R2); ok(r.j.rechazados.length === 1, 'ECC: residente solo avisa a la administración');
+  r = await api('/api/sync', { desde: 0, cambios: [{ t: 'avisos', id: 'av2', d: { id: 'av2', cj: CJ, dest: { perfil: 'admin' }, texto: 'Reserva "x"', ir: 'x" onmouseover="alert(1)' } }], borrados: [] }, R2);
+  r = await api('/api/estado', null, A); const av2 = r.j.registros.find(x => x.id === 'av2').d; ok(av2.ir === 'inicio' && !av2.texto.includes('"'), 'ECC: aviso del residente saneado');
+  r = await api('/api/sync', { desde: 0, cambios: [{ t: 'pagos', id: 'pg9', d: { id: 'pg9', cj: CJ, unidad: 'un1', valor: 10, estado: 'por aprobar', fecha: '2026-11-13' } }], borrados: [] }, R2);
+  r = await api('/api/sync', { desde: 0, cambios: [{ t: 'pagos', id: 'pg9', d: { id: 'pg9', cj: CJ, unidad: 'un1', valor: 999999, estado: 'aprobado', fecha: '2026-11-13' } }], borrados: [] }, C); ok(r.j.rechazados.length === 1, 'ECC: al aprobar no se cambia el valor');
+  r = await api('/api/bold/prueba', {}, A); ok(r.st === 403, 'ECC: solo el súper hace el pago de prueba');
+  r = await api('/api/cambiar', { uid: 'uc' }, A); ok(r.st === 403, 'ECC: no se salta a otra cuenta sin su contraseña');
+  // pago de Bold aplicado una sola vez aunque lleguen 6 avisos a la vez
+  r = await api('/api/bold/pedido', { mensual: true }, E); const oE = r.j.orderId; const pE = PED.get(oE);
+  PAG.set(oE, { pago_id: 'BOLD-E', empresa: pE.empresa, plan: pE.plan, valor: pE.valor, ref: oE });
+  await Promise.all([1, 2, 3].map(() => api('/api/bold/aplicar', { pago_id: 'BOLD-E' })).concat([1, 2, 3].map(() => api('/api/bold/volver?ref=' + oE))));
+  r = await api('/api/estado', null, E); ok(r.j.conjunto.pagadoHasta === '2026-12-31', 'ECC: un pago suma un solo mes aunque lleguen avisos simultáneos (' + r.j.conjunto.pagadoHasta + ')');
+  // votos simultáneos de dos residentes no se pisan
+  await api('/api/sync', { desde: 0, cambios: [{ t: 'usuarios', id: 'ur2', d: { id: 'ur2', cj: CJ, nombre: 'Luz', correo: 'luz@x.co', perfil: 'residente', unidad: 'un2', activo: true } }], borrados: [] }, A);
+  await api('/api/enlace', { uid: 'ur2' }, A); r = await api('/api/clave', { token: linkDe(correos[correos.length - 1]), clave: 'luzClave1234' }); const L = r.j.token;
+  const AS2 = { id: 'as2', cj: CJ, estado: 'en curso', asist: { un1: true, un2: true }, votos: [{ id: 'v1', opciones: ['Sí', 'No'], votos: {} }] };
+  await api('/api/sync', { desde: 0, cambios: [{ t: 'asambleas', id: 'as2', d: AS2 }], borrados: [] }, A);
+  const va = JSON.parse(JSON.stringify(AS2)); va.votos[0].votos.un1 = 0; const vb = JSON.parse(JSON.stringify(AS2)); vb.votos[0].votos.un2 = 1;
+  await Promise.all([api('/api/sync', { desde: 0, cambios: [{ t: 'asambleas', id: 'as2', d: va }], borrados: [] }, R2), api('/api/sync', { desde: 0, cambios: [{ t: 'asambleas', id: 'as2', d: vb }], borrados: [] }, L)]);
+  r = await api('/api/estado', null, A); const as2 = r.j.registros.find(x => x.id === 'as2').d; ok(as2.votos[0].votos.un1 === 0 && as2.votos[0].votos.un2 === 1, 'ECC: votos simultáneos de dos residentes');
+  // la clave nueva vale en todos sus conjuntos
+  r = await api('/api/otro-conjunto', { nombre: 'Segundo de Ana', nit: '811222333', ciudad: 'Cali', direccion: 'Cl 9', numUnidades: 10 }, A); ok(r.st === 200, 'ECC: otro conjunto');
+  const A2 = r.j.token; r = await api('/api/cambiar-clave', { actual: 'claveSegura1', nueva: 'claveNueva123' }, A2); ok(r.st === 200, 'ECC: cambio de clave');
+  r = await api('/api/estado', null, A); ok(r.st === 401, 'ECC: se cierran las otras sesiones de la misma persona');
+  r = await api('/api/login', { correo: 'ana@x.co', clave: 'claveSegura1' }); ok(r.st === 401, 'ECC: la clave vieja ya no sirve en ningún conjunto');
+  r = await api('/api/login', { correo: 'ana@x.co', clave: 'claveNueva123' }); ok(r.st === 200 && r.j.ticket, 'ECC: la nueva sirve en los dos');
+  // más de 1000 cambios: lo que sobra se devuelve como omitido, no se pierde
+  const muchos = Array.from({ length: 1003 }, (_, i) => ({ t: 'minuta', id: 'mn' + i, d: { id: 'mn' + i, cj: CJE, texto: 'n' + i } }));
+  r = await api('/api/sync', { desde: 0, cambios: muchos, borrados: [] }, E); ok(r.st === 200 && r.j.omitidos.length === 3, 'ECC: cambios que sobran vuelven como omitidos');
   srv.close(); console.log('PRUEBAS OK:', n);
 })().catch(e => { console.error('FALLÓ', e); process.exit(1); });
