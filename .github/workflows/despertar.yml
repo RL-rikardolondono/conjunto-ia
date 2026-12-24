@@ -11,4 +11,4 @@ jobs:
     steps:
       - name: Despertar y correr la revision diaria
         run: |
-          for i in 1 2 3; do curl -fsS --max-time 90 https://conjunto-ia.onrender.com/api/cron && break; sleep 30; done
+          for i in 1 2 3; do curl -fsS --max-time 90 https://conjunto.apps.skynetgenesis.com/api/cron && break; sleep 30; done
