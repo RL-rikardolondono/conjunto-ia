@@ -361,6 +361,15 @@ function crearApp({ pool, fetchFn = (...a) => fetch(...a), env = process.env, ah
   }
 
   /* ---------------- rutas ---------------- */
+  /* CSP estricta (ECC 24 dic 2026): solo corre el código de la página (por su huella sha256, calculada al arrancar),
+     las librerías propias de /lib y los pagos (Bold y la página de pago exterior de SkyNet Genesis). */
+  const HTML = require('fs').readFileSync(path.join(__dirname, 'public', 'index.html'), 'utf8');
+  const HUELLAS = [...HTML.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map(m => "'sha256-" + crypto.createHash('sha256').update(m[1], 'utf8').digest('base64') + "'");
+  const CSP = ["default-src 'self'", "script-src 'self' " + HUELLAS.join(' ') + ' https://skynetgenesis.com https://*.bold.co https://*.paypal.com https://*.paypalobjects.com',
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.bold.co", "font-src 'self' data: https://fonts.gstatic.com",
+    "img-src 'self' data: blob: https:", "connect-src 'self' https://skynetgenesis.com https://*.bold.co https://*.paypal.com",
+    'frame-src https://*.bold.co https://*.paypal.com https://skynetgenesis.com', "worker-src 'self' blob:", "object-src 'none'", "base-uri 'self'",
+    "frame-ancestors 'self'", "form-action 'self' https://*.bold.co https://*.paypal.com"].join('; ');
   const app = express();
   app.disable('x-powered-by'); app.set('trust proxy', 1);
   app.use('/api/sync', express.json({ limit: '12mb' })); // fotos y documentos solo llegan por aquí, con sesión
@@ -368,7 +377,7 @@ function crearApp({ pool, fetchFn = (...a) => fetch(...a), env = process.env, ah
   app.use((req, res, next) => {
     res.set('X-Content-Type-Options', 'nosniff'); res.set('Referrer-Policy', 'strict-origin-when-cross-origin');
     res.set('Strict-Transport-Security', 'max-age=31536000'); res.set('X-Frame-Options', 'SAMEORIGIN');
-    res.set('Content-Security-Policy', "frame-ancestors 'self'; object-src 'none'; base-uri 'self'"); next();
+    res.set('Content-Security-Policy', CSP); next();
   });
   const err = (res, st, m) => res.status(st).json({ error: m });
   const h = fn => (req, res) => Promise.resolve(fn(req, res)).catch(e => { if (!e.status) console.error(e); err(res, e.status || 500, e.status ? e.message : 'Ocurrió un error en el servidor. Intente de nuevo.'); });
